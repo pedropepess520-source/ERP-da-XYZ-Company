@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP - XYZ Company</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .sidebar .nav-link {
+            color: #adb5bd;
+        }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover {
+            color: white;
+            background-color: #495057;
+        }
+        .content {
+            padding: 20px;
+            margin-left: 250px;
+        }
+        .page-content {
+            display: none;
+        }
+        .active-page {
+            display: block;
+        }
+        .card-header h5 {
+            margin-bottom: 0;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+    <div class="border-right sidebar">
+        <div class="logo-container">
+            <img src="http://googleusercontent.com/image_generation_content/2" alt="Logo da XYZ Company">
+        </div>
+        <div class="sidebar-heading text-center text-light py-4">
+            XYZ Company
+        </div>
+        <div class="list-group list-group-flush">
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-light border-0 active" onclick="mostrarPagina('vendas-page')">Vendas</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-light border-0" onclick="mostrarPagina('clientes-page')">Clientes</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-light border-0" onclick="mostrarPagina('produtos-page')">Produtos</a>
+        </div>
+    </div>
+    <div id="page-content-wrapper" class="content flex-grow-1">
+
+        <div id="vendas-page" class="page-content active-page">
+            <h1 class="mt-4 mb-4">Vendas</h1>
+            <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#modalVenda" onclick="popularVenda()">+ Nova Venda</button>
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="my-0">Lista de Vendas</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Produto</th>
+                                    <th>Valor</th>
+                                    <th>Quantidade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-vendas-corpo">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="clientes-page" class="page-content">
+            <h1 class="mt-4 mb-4">Clientes</h1>
+            <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#modalCliente">+ Adicionar Clientes</button>
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="my-0">Lista de Clientes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nome da Empresa</th>
+                                    <th>CNPJ</th>
+                                    <th>Ramo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-clientes-corpo">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="produtos-page" class="page-content">
+            <h1 class="mt-4 mb-4">Produtos</h1>
+            <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#modalProduto">+ Adicionar Produtos</button>
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="my-0">Lista de Produtos</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Modelo</th>
+                                    <th>Marca</th>
+                                    <th>Tensão</th>
+                                    <th>Potência (W)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-produtos-corpo">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalCliente" tabindex="-1" aria-labelledby="modalClienteLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalClienteLabel">Adicionar Cliente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-cliente">
+                    <div class="mb-3">
+                        <label for="nomeEmpresa" class="form-label">Nome da empresa:</label>
+                        <input type="text" class="form-control" id="nomeEmpresa" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cnpj" class="form-label">CNPJ:</label>
+                        <input type="text" class="form-control" id="cnpj" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ramoEmpresa" class="form-label">Ramo da empresa:</label>
+                        <input type="text" class="form-control" id="ramoEmpresa" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalProduto" tabindex="-1" aria-labelledby="modalProdutoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalProdutoLabel">Adicionar Produto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-produto">
+                    <div class="mb-3">
+                        <label for="nomeProduto" class="form-label">Produto:</label>
+                        <input type="text" class="form-control" id="nomeProduto" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modelo" class="form-label">Modelo:</label>
+                        <input type="text" class="form-control" id="modelo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="marca" class="form-label">Marca:</label>
+                        <input type="text" class="form-control" id="marca" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tensao" class="form-label">Tensão:</label>
+                        <input type="text" class="form-control" id="tensao" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="potencia" class="form-label">Potência (W):</label>
+                        <input type="text" class="form-control" id="potencia" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalVenda" tabindex="-1" aria-labelledby="modalVendaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalVendaLabel">Nova Venda</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-venda">
+                    <div class="mb-3">
+                        <label for="clienteSelect" class="form-label">Cliente:</label>
+                        <select id="clienteSelect" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="produtoSelect" class="form-label">Produto:</label>
+                        <select id="produtoSelect" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="valorVenda" class="form-label">Valor:</label>
+                        <input type="number" step="0.01" class="form-control" id="valorVenda" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantidadeVenda" class="form-label">Quantidade:</label>
+                        <input type="number" class="form-control" id="quantidadeVenda" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar Venda</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // === "Banco de Dados" (Simulado com Arrays) ===
+    let clientes = [];
+    let produtos = [];
+    let vendas = [];
+
+    // === Funções de Navegação ===
+    function mostrarPagina(id) {
+        const pages = document.querySelectorAll('.page-content');
+        pages.forEach(page => page.classList.remove('active-page'));
+        document.getElementById(id).classList.add('active-page');
+
+        const navLinks = document.querySelectorAll('.sidebar .list-group-item');
+        navLinks.forEach(link => link.classList.remove('active'));
+        document.querySelector(`[onclick="mostrarPagina('${id}')"]`).classList.add('active');
+    }
+
+    // === Funções de Renderização de Tabelas ===
+    function renderizarTabela(id, data, campos) {
+        const tabelaCorpo = document.getElementById(id);
+        tabelaCorpo.innerHTML = '';
+        if (data.length === 0) {
+            tabelaCorpo.innerHTML = `<tr><td colspan="${campos.length}" class="text-center text-muted">Nenhum registro encontrado.</td></tr>`;
+            return;
+        }
+        data.forEach(item => {
+            const row = document.createElement('tr');
+            campos.forEach(campo => {
+                const cell = document.createElement('td');
+                cell.textContent = item[campo];
+                row.appendChild(cell);
+            });
+            tabelaCorpo.appendChild(row);
+        });
+    }
+
+    // === Funções de População de Dropdowns ===
+    function popularVenda() {
+        const clienteSelect = document.getElementById('clienteSelect');
+        clienteSelect.innerHTML = '<option value="">Selecione um cliente...</option>';
+        clientes.forEach(cliente => {
+            const option = document.createElement('option');
+            option.value = cliente.nomeEmpresa;
+            option.textContent = cliente.nomeEmpresa;
+            clienteSelect.appendChild(option);
+        });
+
+        const produtoSelect = document.getElementById('produtoSelect');
+        produtoSelect.innerHTML = '<option value="">Selecione um produto...</option>';
+        produtos.forEach(produto => {
+            const option = document.createElement('option');
+            option.value = produto.nomeProduto;
+            option.textContent = produto.nomeProduto;
+            produtoSelect.appendChild(option);
+        });
+    }
+
+    // === Funções de Salvar (Lógica de Formulários) ===
+    document.getElementById('form-cliente').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const nomeEmpresa = document.getElementById('nomeEmpresa').value;
+        const cnpj = document.getElementById('cnpj').value;
+        const ramoEmpresa = document.getElementById('ramoEmpresa').value;
+        clientes.push({ nomeEmpresa, cnpj, ramoEmpresa });
+        renderizarTabela('tabela-clientes-corpo', clientes, ['nomeEmpresa', 'cnpj', 'ramoEmpresa']);
+        bootstrap.Modal.getInstance(document.getElementById('modalCliente')).hide();
+        this.reset();
+    });
+
+    document.getElementById('form-produto').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const nomeProduto = document.getElementById('nomeProduto').value;
+        const modelo = document.getElementById('modelo').value;
+        const marca = document.getElementById('marca').value;
+        const tensao = document.getElementById('tensao').value;
+        const potencia = document.getElementById('potencia').value;
+        produtos.push({ nomeProduto, modelo, marca, tensao, potencia });
+        renderizarTabela('tabela-produtos-corpo', produtos, ['nomeProduto', 'modelo', 'marca', 'tensao', 'potencia']);
+        bootstrap.Modal.getInstance(document.getElementById('modalProduto')).hide();
+        this.reset();
+    });
+
+    document.getElementById('form-venda').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const cliente = document.getElementById('clienteSelect').value;
+        const produto = document.getElementById('produtoSelect').value;
+        const valor = document.getElementById('valorVenda').value;
+        const quantidade = document.getElementById('quantidadeVenda').value;
+        vendas.push({ cliente, produto, valor, quantidade });
+        renderizarTabela('tabela-vendas-corpo', vendas, ['cliente', 'produto', 'valor', 'quantidade']);
+        bootstrap.Modal.getInstance(document.getElementById('modalVenda')).hide();
+        this.reset();
+    });
+
+    // === Inicialização ===
+    document.addEventListener('DOMContentLoaded', () => {
+        mostrarPagina('vendas-page');
+    });
+</script>
+</body>
+</html>
